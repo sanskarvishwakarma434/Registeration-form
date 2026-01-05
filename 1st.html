@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Form Validation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-weight: 600;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control {
+            border: 2px solid #ddd;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        /* Red border for error */
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+
+        /* Green border for valid */
+        .form-control.is-valid {
+            border-color: #28a745;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            color: #28a745;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-reset {
+            width: 100%;
+            padding: 10px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reset:hover {
+            background: #5a6268;
+        }
+
+        .result-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .result-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1 class="form-title">Registration Form</h1>
+        
+        <form id="registrationForm">
+            <!-- Name Field -->
+            <div class="form-group">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="name" placeholder="Enter your full name">
+                <div class="error-message" id="nameError">Name must be at least 3 characters</div>
+                <div class="success-message" id="nameSuccess">✓ Valid name</div>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+                <div class="success-message" id="emailSuccess">✓ Valid email</div>
+            </div>
+
+            <!-- Contact Field -->
+            <div class="form-group">
+                <label for="contact" class="form-label">Contact Number</label>
+                <input type="text" class="form-control" id="contact" placeholder="Enter 10-digit phone number">
+                <div class="error-message" id="contactError">Contact must be exactly 10 digits</div>
+                <div class="success-message" id="contactSuccess">✓ Valid contact</div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" placeholder="Enter password (min 6 characters)">
+                <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+                <div class="success-message" id="passwordSuccess">✓ Valid password</div>
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">Re-enter Password</label>
+                <input type="password" class="form-control" id="confirmPassword" placeholder="Re-enter your password">
+                <div class="error-message" id="confirmPasswordError">Passwords do not match</div>
+                <div class="success-message" id="confirmPasswordSuccess">✓ Passwords match</div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-submit">Submit</button>
+            <button type="reset" class="btn-reset">Clear Form</button>
+        </form>
+
+        <!-- Result Message -->
+        <div class="result-message" id="resultMessage">
+            ✓ Form submitted successfully! All validations passed.
+        </div>
+    </div>
+
+    <script>
+        // Get form elements
+        const form = document.getElementById('registrationForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const contactInput = document.getElementById('contact');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const resultMessage = document.getElementById('resultMessage');
+
+        // Validation functions
+        function validateName() {
+            const name = nameInput.value.trim();
+            const isValid = name.length >= 3;
+            showValidation('name', isValid);
+            return isValid;
+        }
+
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const isValid = emailRegex.test(email);
+            showValidation('email', isValid);
+            return isValid;
+        }
+
+        function validateContact() {
+            const contact = contactInput.value.trim();
+            const contactRegex = /^\d{10}$/;
+            const isValid = contactRegex.test(contact);
+            showValidation('contact', isValid);
+            return isValid;
+        }
+
+        function validatePassword() {
+            const password = passwordInput.value;
+            const isValid = password.length >= 6;
+            showValidation('password', isValid);
+            return isValid;
+        }
+
+        function validateConfirmPassword() {
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            const isValid = password === confirmPassword && confirmPassword.length > 0;
+            showValidation('confirmPassword', isValid);
+            return isValid;
+        }
+
+        // Show validation feedback
+        function showValidation(fieldName, isValid) {
+            const input = document.getElementById(fieldName);
+            const errorMsg = document.getElementById(fieldName + 'Error');
+            const successMsg = document.getElementById(fieldName + 'Success');
+
+            if (isValid) {
+                input.classList.add('is-valid');
+                input.classList.remove('is-invalid');
+                successMsg.classList.add('show');
+                errorMsg.classList.remove('show');
+            } else {
+                input.classList.add('is-invalid');
+                input.classList.remove('is-valid');
+                errorMsg.classList.add('show');
+                successMsg.classList.remove('show');
+            }
+        }
+
+        // Real-time validation on input
+        nameInput.addEventListener('input', validateName);
+        emailInput.addEventListener('input', validateEmail);
+        contactInput.addEventListener('input', validateContact);
+        passwordInput.addEventListener('input', () => {
+            validatePassword();
+            validateConfirmPassword();
+        });
+        confirmPasswordInput.addEventListener('input', validateConfirmPassword);
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isContactValid = validateContact();
+            const isPasswordValid = validatePassword();
+            const isConfirmPasswordValid = validateConfirmPassword();
+
+            if (isNameValid && isEmailValid && isContactValid && isPasswordValid && isConfirmPasswordValid) {
+                resultMessage.classList.add('success');
+                form.reset();
+                nameInput.classList.remove('is-valid');
+                emailInput.classList.remove('is-valid');
+                contactInput.classList.remove('is-valid');
+                passwordInput.classList.remove('is-valid');
+                confirmPasswordInput.classList.remove('is-valid');
+                document.querySelectorAll('.success-message').forEach(msg => msg.classList.remove('show'));
+                
+                setTimeout(() => {
+                    resultMessage.classList.remove('success');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
